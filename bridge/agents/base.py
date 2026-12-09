@@ -44,6 +44,10 @@ class AgentAdapter:
 
     # ---- indexing ---------------------------------------------------------
 
+    def initial_sessions(self) -> list[dict[str, Any]]:
+        """Optional fast startup snapshot while the complete index is built."""
+        return []
+
     def list_sessions(self) -> list[dict[str, Any]]:
         """Return local sessions to upsert.
 

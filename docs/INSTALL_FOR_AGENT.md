@@ -1,6 +1,6 @@
 # 给 AI Agent 的安装任务说明
 
-> 这是一份**写给 AI agent**（Claude Code / Copilot / Codex 等）看的安装 runbook。终端用户把它丢给你，你在他的内网服务器上把 AgentCLI Bridge 装起来。
+> 这是一份**写给 AI agent**（Codex / Claude Code 等）看的安装 runbook。终端用户把它丢给你，你在他的内网服务器上把 AgentCLI Bridge 装起来。
 >
 > 你（agent）的目标：在一台内网 Linux 服务器上完成 AgentCLI Bridge 的端到端安装，让它跑起来并验证。过程中**只有一处必须由人类介入**：用飞书 App 扫码授权 lark-cli。其余全部由你完成。
 
@@ -15,7 +15,7 @@
   4. `db-execute` 的 SELECT 也要 `--yes`（high-risk）。
   5. db-execute 返回结构：SELECT 的行在 `data.results[*].data`（一个 JSON 字符串），不是 `data.rows`。
 - **Python 无第三方依赖**：不要装 pip 包；`bridge/` 全是标准库。
-- **Codex/Claude/Copilot 的 headless 注入**需要各自的高危标志（`--dangerously-bypass-approvals-and-sandbox` / `IS_SANDBOX=1 --dangerously-skip-permissions` / `--allow-all-tools`），这些由 Bridge 代码自己加，**你不需要**在安装时处理。
+- **Codex/Claude 的 headless 注入**需要各自的高危标志（`--dangerously-bypass-approvals-and-sandbox` / `IS_SANDBOX=1 --dangerously-skip-permissions`），这些由 Bridge 代码自己加，**你不需要**在安装时处理。
 
 ## 执行策略
 
@@ -36,7 +36,6 @@
 ### 0. 前置检查
 - OS：读 `/etc/os-release` 的 `ID`。Ubuntu/Debian 用 apt；RHEL/Alibaba/Anolis/CentOS 用 yum。
 - 你需要有 sudo 权限（装系统包、npm 全局包、systemd unit）。
-- 不要 `echo`/打印任何 `~/.copilot/config.json` 内容——里面有 GitHub token。
 
 ### 1. 系统依赖
 ```bash
@@ -76,7 +75,7 @@ lark-cli auth status --profile hermes   # 复核 identities.user.status == ready
 
 ### 4. agent CLI 检测（只检测，不强制装）
 ```bash
-for a in copilot claude codex; do command -v $a >/dev/null && echo "$a ok" || echo "$a missing"; done
+for a in codex claude; do command -v $a >/dev/null && echo "$a ok" || echo "$a missing"; done
 ```
 缺失的就报给人类，让他自己装+登录（每个 CLI 各有登录流程，你不要替他登）。
 
@@ -203,7 +202,7 @@ lark-cli apps +db-execute --profile hermes --as user --env online \
 
 ## 硬性约束（不要违反）
 
-- 不要打印或泄露 `~/.copilot/config.json`、`.env.local`、git 凭证内容。
+- 不要打印或泄露 `.env.local`、git 凭证内容。
 - 不要替人类做飞书扫码登录（步骤 3）——把 URL 给他，等他扫。
 - 不要替人类做 agent CLI 的账号登录（步骤 4）。
 - `db-execute` 一律带 `--profile hermes --as user --yes`。

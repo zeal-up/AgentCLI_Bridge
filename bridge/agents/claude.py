@@ -457,6 +457,7 @@ class ClaudeAdapter(AgentAdapter):
                 "id": sid,
                 "cwd": m.get("cwd"),
                 "summary": m.get("title"),
+                "events_path": m["path"],
                 "updated_at": _mtime_iso(mtime),
                 "online": online,
                 "pid": pid,

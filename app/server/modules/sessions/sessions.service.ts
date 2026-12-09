@@ -5,9 +5,9 @@ import {
 } from '@lark-apaas/fullstack-nestjs-core';
 import { renames, sessions } from '@server/database/schema';
 import { nextQueueId } from '@server/common/utils/queue-id';
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, inArray } from 'drizzle-orm';
 
-const AGENTS = new Set(['copilot', 'claude', 'codex']);
+import { AGENTS } from '@shared/agents';
 const MAX_DISPLAY_NAME_CHARS = 160;
 
 @Injectable()
@@ -22,11 +22,13 @@ export class SessionsService {
    *  Archived (hidden) sessions are excluded unless includeHidden=true. */
   async list(agent?: string, includeHidden = false) {
     try {
-      const conds = [];
+      const conds = [eq(sessions.isInternal, false)];
       const normalizedAgent = agent?.trim();
       if (normalizedAgent) {
-        if (!AGENTS.has(normalizedAgent)) throw new BadRequestException('invalid agent');
+        if (!AGENTS.some(key => key === normalizedAgent)) throw new BadRequestException('invalid agent');
         conds.push(eq(sessions.agent, normalizedAgent));
+      } else {
+        conds.push(inArray(sessions.agent, [...AGENTS]));
       }
       if (!includeHidden) conds.push(eq(sessions.hidden, false));
       return await this.db.select().from(sessions).where(and(...conds)).orderBy(desc(sessions.updatedAt));
@@ -39,7 +41,7 @@ export class SessionsService {
   /** One session by id (for the conversation header). */
   async get(id: string) {
     try {
-      const rows = await this.db.select().from(sessions).where(eq(sessions.id, id)).limit(1);
+      const rows = await this.db.select().from(sessions).where(and(eq(sessions.id, id), inArray(sessions.agent, [...AGENTS]))).limit(1);
       return rows[0] ?? null;
     } catch (err) {
       this.logger.error('query session failed', String(err));
@@ -49,7 +51,7 @@ export class SessionsService {
 
   /** Rename a session: update display_name + summary for instant display,
    *  AND enqueue a `renames` row for the bridge to write the name back to the
-   *  CLI's native storage (Claude custom-title / Copilot session-store summary),
+   *  CLI's native storage (Claude custom-title / Codex thread name),
    *  so page ↔ CLI names correspond. Empty/null clears the display name. */
   async rename(id: string, displayName: string | null) {
     try {
@@ -68,7 +70,7 @@ export class SessionsService {
 
       if (value) {
         // Resolve agent so the bridge dispatches to the right adapter.
-        const agent = existing?.agent || 'copilot';
+        const agent = existing.agent;
         const rid = await nextQueueId();
         await this.db.insert(renames).values({
           id: rid,

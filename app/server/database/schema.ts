@@ -120,7 +120,7 @@ export const fileAttachmentArray = customType<{
 export const renames = pgTable("renames", {
   id: bigint("id", { mode: 'number' }).primaryKey(),
   sessionId: text("session_id").notNull(),
-  agent: text("agent").notNull().default('copilot'),
+  agent: text("agent").notNull(),
   name: text("name").notNull(),
   consumed: boolean("consumed").default(false),
   createdAt: text("created_at"),
@@ -137,7 +137,7 @@ export const commands = pgTable("commands", {
   consumed: boolean("consumed").default(false),
   consumedAt: text("consumed_at"),
   result: text("result"),
-  agent: text("agent").notNull().default('copilot'),
+  agent: text("agent").notNull(),
 });
 
 export const sessions = pgTable("sessions", {
@@ -149,11 +149,12 @@ export const sessions = pgTable("sessions", {
   pid: integer("pid"),
   indexedAt: text("indexed_at"),
   displayName: text("display_name"),
-  agent: text("agent").notNull().default('copilot'),
+  agent: text("agent").notNull(),
   ctxUsed: integer("ctx_used"),
   ctxLimit: integer("ctx_limit"),
   reqBytes: integer("req_bytes"),
   reqLimit: integer("req_limit"),
+  isInternal: boolean("is_internal").notNull().default(false),
   hidden: boolean("hidden").notNull().default(false),
 });
 

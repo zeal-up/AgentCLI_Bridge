@@ -7,6 +7,7 @@
   python -m bridge events --session <id> [--limit N]  # query Miaoda events table
   python -m bridge inject [--once]  # poll commands table and inject into sessions
   python -m bridge redact-db        # redact sensitive-looking persisted text
+  python -m bridge web      # password-protected local session UI on port 10518
   python -m bridge voice            # streaming voice WSS relay (optional)
 """
 from __future__ import annotations
@@ -37,9 +38,10 @@ def main(argv: list[str]) -> int:
         return 0
 
     if cmd == "ls":
+        keys = ", ".join(lark_db.sql_str(a.key) for a in AGENTS)
         rows = lark_db.query(
             "SELECT id, agent, cwd, summary, online, pid, updated_at, indexed_at "
-            "FROM sessions ORDER BY updated_at DESC"
+            f"FROM sessions WHERE agent IN ({keys}) AND NOT is_internal ORDER BY updated_at DESC"
         )
         rows = _redact_rows(rows)
         print(json.dumps(rows, indent=2, ensure_ascii=False))
@@ -67,13 +69,18 @@ def main(argv: list[str]) -> int:
         print(json.dumps(counts, indent=2, ensure_ascii=False))
         return 0
 
+    if cmd == "web":
+        from .web.server import serve
+        serve()
+        return 0
+
     if cmd == "voice":
         from .voice import relay
         asyncio.run(relay.serve(config.VOICE_RELAY_PORT))
         return 0
 
     print(
-        f"unknown command: {cmd!r} (try: index, ls, lock, tail, events, inject, redact-db, voice)",
+        f"unknown command: {cmd!r} (try: index, ls, lock, tail, events, inject, redact-db, web, voice)",
         file=sys.stderr,
     )
     return 2
@@ -155,9 +162,11 @@ def _cmd_events(args: list[str]) -> int:
         print("events: --session <id> is required", file=sys.stderr)
         return 2
 
+    keys = ", ".join(lark_db.sql_str(a.key) for a in AGENTS)
     sql = (
         f"SELECT id, session_id, role, content, ts FROM events "
         f"WHERE session_id = {lark_db.sql_str(session_id)} "
+        f"AND session_id IN (SELECT id FROM sessions WHERE agent IN ({keys})) "
         f"ORDER BY ts LIMIT {limit}"
     )
     rows = lark_db.query(sql)

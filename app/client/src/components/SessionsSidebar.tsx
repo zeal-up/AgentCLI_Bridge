@@ -26,7 +26,7 @@ const SessionsSidebar: React.FC = () => {
   return (
     <aside className="flex h-full w-72 shrink-0 flex-col border-r border-border bg-muted/30">
       <div className="flex items-center justify-between px-3 py-2">
-        <span className="text-sm font-semibold">Copilot sessions</span>
+        <span className="text-sm font-semibold">Sessions</span>
         <Badge variant="secondary">{rows.length}</Badge>
       </div>
       <Separator />

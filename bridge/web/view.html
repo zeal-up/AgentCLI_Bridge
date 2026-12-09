@@ -1,0 +1,19 @@
+<aside id="side">
+  <header><strong>CLI Bridge</strong><button class="mobile" id="close">关闭</button></header>
+  <nav id="agents" aria-label="智能体"></nav>
+  <input type="search" id="search" placeholder="搜索会话或工作目录" aria-label="搜索会话">
+  <div id="threads"></div><footer id="index-status" role="status"></footer>
+</aside>
+<main>
+  <header><button class="mobile" id="open">会话</button>
+    <div class="heading"><h1 id="title">选择会话</h1><small id="topic"></small></div>
+    <span id="badge"></span><button type="button" id="lock">退出</button>
+  </header>
+  <section id="messages" aria-label="对话记录">
+    <button id="older" hidden>加载更早消息</button><div id="history"></div>
+  </section>
+  <form><label for="input">发送到当前会话</label>
+    <div class="compose"><textarea id="input" rows="2" maxlength="8000" placeholder="输入消息…" disabled></textarea><button id="send" disabled>发送</button></div>
+    <small id="status" role="status"></small>
+  </form>
+</main>

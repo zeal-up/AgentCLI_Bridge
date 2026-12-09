@@ -23,7 +23,9 @@ from typing import Any
 from . import config
 from . import lark_db
 from . import state
-from .agents import get_adapter
+from .agents import AGENTS, get_adapter
+
+_AGENT_KEYS_SQL = ", ".join(lark_db.sql_str(a.key) for a in AGENTS)
 
 log = logging.getLogger(__name__)
 
@@ -79,7 +81,7 @@ def _process_command(cmd: dict[str, Any]) -> None:
     session_id = cmd["session_id"]
     content = cmd["content"]
     sender = cmd["sender_open_id"]
-    agent_key = cmd.get("agent") or "copilot"
+    agent_key = cmd.get("agent")
     adapter = get_adapter(agent_key)
 
     # --- Allowlist check ---
@@ -118,8 +120,8 @@ def _process_command(cmd: dict[str, Any]) -> None:
 def poll_once() -> int:
     rows = lark_db.query(
         "SELECT id, session_id, content, sender_open_id, "
-        "COALESCE(agent, 'copilot') AS agent "
-        "FROM commands WHERE consumed = FALSE ORDER BY id LIMIT 50"
+        "agent "
+        f"FROM commands WHERE consumed = FALSE AND agent IN ({_AGENT_KEYS_SQL}) ORDER BY id LIMIT 50"
     )
     if not rows:
         log.debug("no unconsumed commands")
@@ -156,15 +158,15 @@ def poll_renames_once() -> int:
     """Poll renames table; for each, write the name back to the CLI's native
     session storage via the adapter, then mark consumed."""
     rows = lark_db.query(
-        "SELECT id, session_id, name, COALESCE(agent, 'copilot') AS agent "
-        "FROM renames WHERE consumed = FALSE ORDER BY id LIMIT 50"
+        "SELECT id, session_id, name, agent "
+        f"FROM renames WHERE consumed = FALSE AND agent IN ({_AGENT_KEYS_SQL}) ORDER BY id LIMIT 50"
     )
     if not rows:
         return 0
     log.info("found %d pending renames", len(rows))
     for r in rows:
         rid = r["id"]
-        adapter = get_adapter(r.get("agent") or "copilot")
+        adapter = get_adapter(r.get("agent"))
         try:
             ok = adapter.set_title(r["session_id"], r["name"])
             result = "ok: native title updated" if ok else "noop: adapter did not update"
@@ -243,8 +245,8 @@ def poll_prompts() -> None:
               - datetime.timedelta(seconds=PROMPT_RECENT_SEC)).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
         rows = lark_db.query(
-            f"SELECT DISTINCT session_id, COALESCE(agent,'copilot') AS agent "
-            f"FROM commands WHERE consumed=TRUE AND consumed_at > {lark_db.sql_str(cutoff)}"
+            f"SELECT DISTINCT session_id, agent "
+            f"FROM commands WHERE consumed=TRUE AND agent IN ({_AGENT_KEYS_SQL}) AND consumed_at > {lark_db.sql_str(cutoff)}"
         )
     except Exception as exc:
         log.warning("poll_prompts query failed: %s", exc)
@@ -252,7 +254,7 @@ def poll_prompts() -> None:
 
     for r in rows:
         sid = r["session_id"]
-        adapter = get_adapter(r.get("agent") or "copilot")
+        adapter = get_adapter(r.get("agent"))
         try:
             pane = adapter.live_pane(sid)
         except Exception:

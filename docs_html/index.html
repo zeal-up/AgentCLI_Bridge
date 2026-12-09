@@ -258,28 +258,39 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <div class="theme-hint">跟随系统明暗</div>
 </div>
 <div class="layout">
-  <aside class="sidebar"><nav><div class="doc-group"><div class="gtitle"><span class="ic">📖</span><a href="#doc-概览" style="color:inherit">概览</a></div><ul><li><a class="sub" href="#doc-概览-_1">解决什么痛点</a></li><li><a class="sub" href="#doc-概览-_2">架构设计</a></li><li><a class="sub" href="#doc-概览-_3">截图</a></li><li><a class="sub" href="#doc-概览-_4">架构优势</a></li><li><a class="sub" href="#doc-概览-_5">快速开始</a></li><li><a class="sub" href="#doc-概览-_6">仓库结构</a></li><li><a class="sub" href="#doc-概览-_7">运行（日常）</a></li><li><a class="sub" href="#doc-概览-app">改飞书应用（app/）</a></li><li><a class="sub" href="#doc-概览-_8">安全</a></li><li><a class="sub" href="#doc-概览-_9">语音输入</a></li><li><a class="sub" href="#doc-概览-_10">已知限制</a></li><li><a class="sub" href="#doc-概览-_11">开发文档</a></li></ul></div><div class="doc-group"><div class="gtitle"><span class="ic">📦</span><a href="#doc-安装指南人工" style="color:inherit">安装指南(人工)</a></div><ul><li><a class="sub" href="#doc-安装指南人工-_2">前置总览</a></li><li><a class="sub" href="#doc-安装指南人工-a">A. 服务器侧</a></li><li><a class="sub" href="#doc-安装指南人工-b-full_stack">B. 飞书侧（妙搭 full_stack 应用）</a></li><li><a class="sub" href="#doc-安装指南人工-c-bridge">C. 配置 + 启动 Bridge</a></li><li><a class="sub" href="#doc-安装指南人工-_3">排错速查</a></li></ul></div><div class="doc-group"><div class="gtitle"><span class="ic">🤖</span><a href="#doc-安装交给-agent" style="color:inherit">安装(交给 Agent)</a></div><ul><li><a class="sub" href="#doc-安装交给-agent-_1">你需要知道的项目事实</a></li><li><a class="sub" href="#doc-安装交给-agent-_2">执行策略</a></li><li><a class="sub" href="#doc-安装交给-agent-installsh">分步执行（install.sh 失败时的人工等价物）</a></li><li><a class="sub" href="#doc-安装交给-agent-_3">硬性约束（不要违反）</a></li></ul></div><div class="doc-group"><div class="gtitle"><span class="ic">🏗️</span><a href="#doc-架构设计" style="color:inherit">架构设计</a></div><ul><li><a class="sub" href="#doc-架构设计-_1">一句话</a></li><li><a class="sub" href="#doc-架构设计-_2">总体架构</a></li><li><a class="sub" href="#doc-架构设计-_3">两个部分</a></li><li><a class="sub" href="#doc-架构设计-schema-postgres">数据库 schema（妙搭托管 Postgres）</a></li><li><a class="sub" href="#doc-架构设计-_4">实时性策略</a></li><li><a class="sub" href="#doc-架构设计-_5">为什么是这个方案</a></li><li><a class="sub" href="#doc-架构设计-_6">风险与对策</a></li><li><a class="sub" href="#doc-架构设计-_7">技术选型</a></li><li><a class="sub" href="#doc-架构设计-spike-2026-07-01">spike 验证记录（2026-07-01）</a></li></ul></div><div class="doc-group"><div class="gtitle"><span class="ic">📋</span><a href="#doc-需求" style="color:inherit">需求</a></div><ul><li><a class="sub" href="#doc-需求-_1">背景</a></li><li><a class="sub" href="#doc-需求-_2">核心用户故事</a></li><li><a class="sub" href="#doc-需求-_3">平台选择</a></li><li><a class="sub" href="#doc-需求-_4">功能需求</a></li><li><a class="sub" href="#doc-需求-_5">非功能需求</a></li><li><a class="sub" href="#doc-需求-_6">约束与已知事实（已在本机实测）</a></li></ul></div><div class="doc-group"><div class="gtitle"><span class="ic">🗺️</span><a href="#doc-实施计划" style="color:inherit">实施计划</a></div><ul><li><a class="sub" href="#doc-实施计划-_1">里程碑总览</a></li><li><a class="sub" href="#doc-实施计划-_2">详细任务</a></li><li><a class="sub" href="#doc-实施计划-mvp">一期 MVP 范围</a></li><li><a class="sub" href="#doc-实施计划-_3">关键决策（已定）</a></li><li><a class="sub" href="#doc-实施计划-_4">环境依赖（已具备）</a></li></ul></div><div class="doc-group"><div class="gtitle"><span class="ic">⚙️</span><a href="#doc-injector-规格" style="color:inherit">Injector 规格</a></div><ul><li><a class="sub" href="#doc-injector-规格-_1">目标</a></li><li><a class="sub" href="#doc-injector-规格-_2">依赖（已就绪）</a></li><li><a class="sub" href="#doc-injector-规格-_3">核心逻辑</a></li><li><a class="sub" href="#doc-injector-规格-_4">安全</a></li><li><a class="sub" href="#doc-injector-规格-clibridge__main__py-inject">CLI（bridge/__main__.py 加 inject 命令）</a></li><li><a class="sub" href="#doc-injector-规格-_5">测试</a></li><li><a class="sub" href="#doc-injector-规格-_6">约束</a></li></ul></div></nav></aside>
+  <aside class="sidebar"><nav><div class="doc-group"><div class="gtitle"><span class="ic">📖</span><a href="#doc-概览" style="color:inherit">概览</a></div><ul><li><a class="sub" href="#doc-概览-fuyao-notebook-web">Fuyao Notebook 本地 Web 入口</a></li><li><a class="sub" href="#doc-概览-_1">可选的飞书妙搭同步</a></li><li><a class="sub" href="#doc-概览-_2">解决什么痛点</a></li><li><a class="sub" href="#doc-概览-_3">架构设计</a></li><li><a class="sub" href="#doc-概览-_4">截图</a></li><li><a class="sub" href="#doc-概览-_5">架构优势</a></li><li><a class="sub" href="#doc-概览-_6">快速开始</a></li><li><a class="sub" href="#doc-概览-_7">仓库结构</a></li><li><a class="sub" href="#doc-概览-_8">运行（日常）</a></li><li><a class="sub" href="#doc-概览-app">改飞书应用（app/）</a></li><li><a class="sub" href="#doc-概览-_9">安全</a></li><li><a class="sub" href="#doc-概览-_10">语音输入</a></li><li><a class="sub" href="#doc-概览-_11">已知限制</a></li><li><a class="sub" href="#doc-概览-_12">开发文档</a></li></ul></div><div class="doc-group"><div class="gtitle"><span class="ic">📦</span><a href="#doc-安装指南人工" style="color:inherit">安装指南(人工)</a></div><ul><li><a class="sub" href="#doc-安装指南人工-_2">前置总览</a></li><li><a class="sub" href="#doc-安装指南人工-a">A. 服务器侧</a></li><li><a class="sub" href="#doc-安装指南人工-b-full_stack">B. 飞书侧（妙搭 full_stack 应用）</a></li><li><a class="sub" href="#doc-安装指南人工-c-bridge">C. 配置 + 启动 Bridge</a></li><li><a class="sub" href="#doc-安装指南人工-_3">排错速查</a></li></ul></div><div class="doc-group"><div class="gtitle"><span class="ic">🤖</span><a href="#doc-安装交给-agent" style="color:inherit">安装(交给 Agent)</a></div><ul><li><a class="sub" href="#doc-安装交给-agent-_1">你需要知道的项目事实</a></li><li><a class="sub" href="#doc-安装交给-agent-_2">执行策略</a></li><li><a class="sub" href="#doc-安装交给-agent-installsh">分步执行（install.sh 失败时的人工等价物）</a></li><li><a class="sub" href="#doc-安装交给-agent-_3">硬性约束（不要违反）</a></li></ul></div><div class="doc-group"><div class="gtitle"><span class="ic">🏗️</span><a href="#doc-架构设计" style="color:inherit">架构设计</a></div><ul><li><a class="sub" href="#doc-架构设计-_1">一句话</a></li><li><a class="sub" href="#doc-架构设计-_2">总体架构</a></li><li><a class="sub" href="#doc-架构设计-_3">两个部分</a></li><li><a class="sub" href="#doc-架构设计-schema-postgres">数据库 schema（妙搭托管 Postgres）</a></li><li><a class="sub" href="#doc-架构设计-_4">实时性策略</a></li><li><a class="sub" href="#doc-架构设计-_5">为什么是这个方案</a></li><li><a class="sub" href="#doc-架构设计-_6">风险与对策</a></li><li><a class="sub" href="#doc-架构设计-_7">技术选型</a></li><li><a class="sub" href="#doc-架构设计-spike-2026-07-01">spike 验证记录（2026-07-01）</a></li></ul></div><div class="doc-group"><div class="gtitle"><span class="ic">📋</span><a href="#doc-需求" style="color:inherit">需求</a></div><ul><li><a class="sub" href="#doc-需求-_1">背景</a></li><li><a class="sub" href="#doc-需求-_2">核心用户故事</a></li><li><a class="sub" href="#doc-需求-_3">平台选择</a></li><li><a class="sub" href="#doc-需求-_4">功能需求</a></li><li><a class="sub" href="#doc-需求-_5">非功能需求</a></li><li><a class="sub" href="#doc-需求-_6">约束与已知事实（已在本机实测）</a></li></ul></div><div class="doc-group"><div class="gtitle"><span class="ic">🗺️</span><a href="#doc-实施计划" style="color:inherit">实施计划</a></div><ul><li><a class="sub" href="#doc-实施计划-_1">里程碑总览</a></li><li><a class="sub" href="#doc-实施计划-_2">详细任务</a></li><li><a class="sub" href="#doc-实施计划-mvp">一期 MVP 范围</a></li><li><a class="sub" href="#doc-实施计划-_3">关键决策（已定）</a></li><li><a class="sub" href="#doc-实施计划-_4">环境依赖（已具备）</a></li></ul></div><div class="doc-group"><div class="gtitle"><span class="ic">⚙️</span><a href="#doc-injector-规格" style="color:inherit">Injector 规格</a></div><ul><li><a class="sub" href="#doc-injector-规格-_1">目标</a></li><li><a class="sub" href="#doc-injector-规格-_2">依赖（已就绪）</a></li><li><a class="sub" href="#doc-injector-规格-_3">核心逻辑</a></li><li><a class="sub" href="#doc-injector-规格-_4">安全</a></li><li><a class="sub" href="#doc-injector-规格-clibridge__main__py-inject">CLI（bridge/__main__.py 加 inject 命令）</a></li><li><a class="sub" href="#doc-injector-规格-_5">测试</a></li><li><a class="sub" href="#doc-injector-规格-_6">约束</a></li></ul></div></nav></aside>
   <main class="content">
 <section class="doc" id="doc-概览">
 <div class="doc-anchor-target"></div>
 <h1 id="doc-概览-agentcli-bridge">AgentCLI Bridge<a class="anchor" href="#doc-概览-agentcli-bridge" title="Permanent link">🔗</a></h1>
-<p>从手机/桌面飞书<strong>远程查看与控制</strong>局域网服务器上多个 agent CLI（GitHub Copilot、Claude Code、Codex）的会话——像操作一个在线 AI 应用。一个页面里切换管理多个 agent 的对话，双向实时同步。</p>
-<blockquote>
-<p>服务器不需要公网 IP、不需要端口穿透、不需要自建鉴权/数据库。手机在任意网络下打开飞书即可。</p>
-</blockquote>
-<hr />
-<h2 id="doc-概览-_1">解决什么痛点<a class="anchor" href="#doc-概览-_1" title="Permanent link">🔗</a></h2>
-<p>你在内网服务器（开发机/训练机）上用命令行 agent（Copilot / Claude Code / Codex）写代码、跑任务，会面临一组矛盾：</p>
+<p>从手机或桌面浏览器查看 notebook 上的 Codex、Claude Code 会话，并向选中的会话发送指令。默认入口是带密码的本地 Web 服务，通过 Fuyao 的 HTTPS 端口转发访问。</p>
+<h2 id="doc-概览-fuyao-notebook-web">Fuyao Notebook 本地 Web 入口<a class="anchor" href="#doc-概览-fuyao-notebook-web" title="Permanent link">🔗</a></h2>
+<p>打开该 notebook 的 Web VS Code 链接，在末尾加上 <code>proxy/10518/</code>。浏览器通过 Fuyao HTTPS 转发连接 notebook，输入访问密码即可查看 Codex 和 Claude 会话。此入口直接读取本机记录，可以独立于妙搭运行。</p>
+<p>在项目根目录运行：</p>
+<div class="codehilite"><pre><span></span><code>./scripts/bridge-web-start.sh
+</code></pre></div>
+
+<p>在当前 Fuyao notebook 上，重启后照常运行 <code>docker_config/env_setting/recover.sh</code> 即可。恢复脚本会在 CLI 环境就绪后启动 Bridge Web。单独启动或重复执行上面的命令也可以。前台调试用 <code>python3 -m bridge web</code>。默认仅监听 <code>127.0.0.1:10518</code>，可用 <code>AGENTCLI_BRIDGE_WEB_PORT</code> 改端口。</p>
+<p>首次设置或更换密码用 <code>python3 -m bridge.web.password</code>，按提示输入。已有 Demo 密码可直接使用。在 Fuyao 的个人工作区，带盐的 PBKDF2-SHA256 校验值保存在 <code>/workspace/&lt;账号&gt;/.secrets/fuyao-session-demo/verifier.json</code>，文件权限为 <code>0600</code>。可以通过 <code>AGENTCLI_BRIDGE_PASSWORD_FILE</code> 指定其他持久化路径。更换密码后重启 Web 进程使它生效。登录凭证只保存在页面内存，有效期一小时，刷新页面需重新登录。</p>
+<ul>
+<li>默认打开 Codex，支持按标题、目录或会话 ID 搜索及切换 Claude。索引会过滤已识别的内部智能体和批量审查会话。</li>
+<li>页面打开时，每秒增量读取当前会话的新消息、工具记录和轮次状态。较早的记录可按需加载。侧栏的在线状态包括近期活动，刷新频率低于对话记录。</li>
+<li>持有密码的用户可以向当前会话发送指令。Bridge 沿用现有 CLI 的执行权限，通过 tmux 向在线终端发送，或调用 CLI 在原目录恢复会话。此入口的访问权限由 Web 密码控制。</li>
+</ul>
+<h2 id="doc-概览-_1">可选的飞书妙搭同步<a class="anchor" href="#doc-概览-_1" title="Permanent link">🔗</a></h2>
+<p>当前 notebook 已暂停向妙搭同步，环境恢复只启动本地 Web。以下章节保留妙搭的部署与维护说明。如需重新启用已配置的同步服务，可手动运行 <code>./scripts/bridge-start.sh</code>。</p>
+<h2 id="doc-概览-_2">解决什么痛点<a class="anchor" href="#doc-概览-_2" title="Permanent link">🔗</a></h2>
+<p>你在内网服务器（开发机/训练机）上用命令行 agent（Codex / Claude Code）写代码、跑任务，会面临一组矛盾：</p>
 <ul>
 <li><strong>人是移动的，机器是固定的。</strong> 训练跑了几小时、agent 在终端里继续工作，你却必须回到工位盯屏幕才能看进度、回话。下班/出门后基本失联。</li>
 <li><strong>多个 agent、多个项目目录、多个 session 散落在各终端窗口里。</strong> 想找"刚才那个会话"要翻 tmux/终端历史，没有统一视图。</li>
 <li><strong>想从手机发一句话让 agent 继续，却没有现成通道。</strong> 手机直接 SSH 进内网服务器不现实（无公网 IP、企业网隔离）。</li>
-<li><strong>现有官方远程方案不通用、不合规。</strong> Copilot <code>--remote</code> 走 GitHub 自家 App、Claude/Codex 各有各的云，彼此不统一，且有些在企业内网不通。</li>
+<li><strong>现有官方远程方案不通用、不合规。</strong> Claude/Codex 各有各的云，彼此不统一，且有些在企业内网不通。</li>
 <li><strong>自建 Web 服务把服务器暴露到公网风险大、要备案、要 HTTPS、要自己写鉴权。</strong> 对个人开发者是负担。</li>
 </ul>
 <p><strong>AgentCLI Bridge 的目标</strong>：把"内网服务器上的 agent 会话"镜像到一个托管在飞书云的应用里，手机打开飞书就能像刷聊天一样看进度、发指令。不暴露服务器、不自建后端、不碰各 agent 的云账号。</p>
 <hr />
-<h2 id="doc-概览-_2">架构设计<a class="anchor" href="#doc-概览-_2" title="Permanent link">🔗</a></h2>
+<h2 id="doc-概览-_3">架构设计<a class="anchor" href="#doc-概览-_3" title="Permanent link">🔗</a></h2>
 <div class="codehilite"><pre><span></span><code>   ┌──────────── 内网服务器 (LAN，无公网IP、不可穿透) ────────────┐
    │                                                              │
    │  [Bridge 守护进程]  (Python，纯标准库，常驻)                   │
@@ -288,8 +299,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
    │   │ 会话索引  │ 对话事件流 │ 指令注入      │                   │
    │   └────┬─────┴─────┬─────┴───────┬──────┘                   │
    │        │ 读 ↓      │ 读 ↓       │ 写 ↓                      │
-   │   各 agent 的本地文件（events.jsonl / session-store.db /     │
-   │     ~/.claude/projects/*/*.jsonl / ~/.codex/sessions/...）    │
+   │   各 agent 的本地文件（会话 JSONL 文件）                 │
+   │     ~/.claude/projects/*/*.jsonl / ~/.codex/sessions/...      │
    │   注入：live 会话 → tmux send-keys；离线 → 各 CLI headless   │
    │                                                              │
    │   全部经 lark-cli apps +db-execute（出站 HTTPS，无监听端口）   │
@@ -325,10 +336,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </li>
 </ol>
 <p><strong>数据流</strong>只经一个中继：托管 Postgres。Bridge 写（出站），应用读+写（平台内），手机读应用。没有任何方向需要从外部主动连服务器。</p>
+<p>侧边栏和 <code>bridge ls</code> 会隐藏 Codex 标记为内部任务或子智能体的会话，以及在 <code>/tmp/mining-review-*</code> 临时目录执行的 datamining 评审。重新索引会对历史会话应用同一规则。手动归档独立保存。</p>
 <h3 id="doc-概览-agent">多 agent 适配器<a class="anchor" href="#doc-概览-agent" title="Permanent link">🔗</a></h3>
-<p><code>bridge/agents/base.py</code> 定义统一接口（<code>list_sessions</code> / <code>events_path</code> / <code>map_event</code> / <code>is_turn_complete</code> / <code>inject_online</code> / <code>live_pane</code> …），<code>copilot.py</code> / <code>claude.py</code> / <code>codex.py</code> 各自实现。新增一个 agent CLI 只需实现这个接口。</p>
+<p><code>bridge/agents/base.py</code> 定义统一接口（<code>list_sessions</code> / <code>events_path</code> / <code>map_event</code> / <code>is_turn_complete</code> / <code>inject_online</code> / <code>live_pane</code> …），<code>codex.py</code> / <code>claude.py</code> 各自实现。新增一个 agent CLI 只需实现这个接口。</p>
 <hr />
-<h2 id="doc-概览-_3">截图<a class="anchor" href="#doc-概览-_3" title="Permanent link">🔗</a></h2>
+<h2 id="doc-概览-_4">截图<a class="anchor" href="#doc-概览-_4" title="Permanent link">🔗</a></h2>
 <blockquote>
 <p>以下为脱敏演示数据，展示桌面端和手机端的主要使用形态。</p>
 </blockquote>
@@ -339,7 +351,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </p>
 
 <hr />
-<h2 id="doc-概览-_4">架构优势<a class="anchor" href="#doc-概览-_4" title="Permanent link">🔗</a></h2>
+<h2 id="doc-概览-_5">架构优势<a class="anchor" href="#doc-概览-_5" title="Permanent link">🔗</a></h2>
 <table>
 <thead>
 <tr>
@@ -366,7 +378,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </tr>
 <tr>
 <td><strong>多 agent 统一</strong></td>
-<td>Copilot / Claude / Codex 一个界面管理，同一套会话列表 + 对话视图 + 指令通道，新增 agent 只改一个适配器。</td>
+<td>Codex / Claude 一个界面管理，同一套会话列表 + 对话视图 + 指令通道，新增 agent 只改一个适配器。</td>
 </tr>
 <tr>
 <td><strong>双向实时</strong></td>
@@ -382,7 +394,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </tr>
 <tr>
 <td><strong>指令来源受控</strong></td>
-<td>注入带 <code>--allow-all-tools</code> 等高危标志，仅 <code>COPILOT_BRIDGE_ALLOW_OPEN_IDS</code> 白名单内的飞书用户能发指令。</td>
+<td>注入带 <code>--dangerously-bypass-approvals-and-sandbox</code> 等高危标志，仅 <code>COPILOT_BRIDGE_ALLOW_OPEN_IDS</code> 白名单内的飞书用户能发指令。</td>
 </tr>
 <tr>
 <td><strong>可观测</strong></td>
@@ -394,7 +406,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <p>代价：依赖飞书妙搭平台（个人/小团队免费额度通常够用；适合个人开发者与内部小团队，不适合禁用飞书的组织）。</p>
 </blockquote>
 <hr />
-<h2 id="doc-概览-_5">快速开始<a class="anchor" href="#doc-概览-_5" title="Permanent link">🔗</a></h2>
+<h2 id="doc-概览-_6">快速开始<a class="anchor" href="#doc-概览-_6" title="Permanent link">🔗</a></h2>
 <div class="codehilite"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>&lt;this-repo&gt;<span class="w"> </span>agentcli_bridge<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>agentcli_bridge
 ./install.sh
 </code></pre></div>
@@ -402,12 +414,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <p><code>install.sh</code> 一键完成：装系统依赖 → 装 lark-cli 并扫码登录飞书 → 检测 agent CLI → 创建妙搭应用并推送代码、建表、发布 → 生成 <code>.env.local</code> → 装 systemd 服务并冒烟测试。<strong>唯一需要你动手的是用飞书 App 扫一次码授权 lark-cli。</strong></p>
 <p>详见 <strong><a href="docs/INSTALL.md">docs/INSTALL.md</a></strong>（人工步骤详解）与 <strong><a href="docs/INSTALL_FOR_AGENT.md">docs/INSTALL_FOR_AGENT.md</a></strong>（交给一个 AI agent 帮你装的说明）。</p>
 <blockquote>
-<p>不想跑脚本？<code>docs/INSTALL.md</code> 有完整的人工分步操作；<code>docs/INSTALL_FOR_AGENT.md</code> 是写给 agent 看的，丢给 Claude Code / Copilot 让它在本机替你执行。</p>
+<p>不想跑脚本？<code>docs/INSTALL.md</code> 有完整的人工分步操作；<code>docs/INSTALL_FOR_AGENT.md</code> 是写给 agent 看的，丢给 Claude Code / Codex 让它在本机替你执行。</p>
 </blockquote>
 <hr />
-<h2 id="doc-概览-_6">仓库结构<a class="anchor" href="#doc-概览-_6" title="Permanent link">🔗</a></h2>
+<h2 id="doc-概览-_7">仓库结构<a class="anchor" href="#doc-概览-_7" title="Permanent link">🔗</a></h2>
 <div class="codehilite"><pre><span></span><code><span class="nf">bridge</span><span class="err">/</span><span class="w">        </span><span class="no">Python</span><span class="w"> </span><span class="err">桥（</span><span class="no">index</span><span class="err">/</span><span class="no">tail</span><span class="err">/</span><span class="no">inject</span><span class="w"> </span><span class="err">+</span><span class="w"> </span><span class="no">agent</span><span class="w"> </span><span class="err">适配器，纯标准库）</span>
-<span class="w">  </span><span class="nf">agents</span><span class="err">/</span><span class="w">      </span><span class="no">base</span><span class="w"> </span><span class="err">接口</span><span class="w"> </span><span class="err">+</span><span class="w"> </span><span class="no">copilot</span><span class="err">/</span><span class="no">claude</span><span class="err">/</span><span class="no">codex</span><span class="w"> </span><span class="err">适配器</span><span class="w"> </span><span class="err">+</span><span class="w"> </span><span class="no">live</span><span class="w"> </span><span class="err">进程检测</span>
+<span class="w">  </span><span class="nf">agents</span><span class="err">/</span><span class="w">      </span><span class="no">base</span><span class="w"> </span><span class="err">接口</span><span class="w"> </span><span class="err">+</span><span class="w"> </span><span class="no">codex</span><span class="err">/</span><span class="no">claude</span><span class="w"> </span><span class="err">适配器</span><span class="w"> </span><span class="err">+</span><span class="w"> </span><span class="no">live</span><span class="w"> </span><span class="err">进程检测</span>
 <span class="nf">app</span><span class="err">/</span><span class="w">           </span><span class="err">飞书妙搭</span><span class="w"> </span><span class="no">full_stack</span><span class="w"> </span><span class="err">应用（</span><span class="no">NestJS</span><span class="w"> </span><span class="err">+</span><span class="w"> </span><span class="no">React</span><span class="w"> </span><span class="err">+</span><span class="w"> </span><span class="no">Drizzle</span><span class="w"> </span><span class="err">+</span><span class="w"> </span><span class="err">托管</span><span class="w"> </span><span class="no">Postgres</span><span class="err">）</span>
 <span class="nf">scripts</span><span class="err">/</span><span class="w">       </span><span class="err">守护进程编排（</span><span class="no">bridge-start</span><span class="err">/</span><span class="no">stop</span><span class="err">/</span><span class="no">status.sh</span><span class="err">）+</span><span class="w"> </span><span class="no">systemd</span><span class="w"> </span><span class="err">模板</span>
 <span class="nf">db</span><span class="err">/</span><span class="no">schema.sql</span><span class="w">  </span><span class="err">妙搭托管</span><span class="w"> </span><span class="no">Postgres</span><span class="w"> </span><span class="err">建表</span><span class="w"> </span><span class="no">DDL</span><span class="err">（</span><span class="no">install.sh</span><span class="w"> </span><span class="err">在</span><span class="w"> </span><span class="no">dev</span><span class="w"> </span><span class="err">库执行）</span>
@@ -416,7 +428,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="na">.env.example</span><span class="w">   </span><span class="err">环境变量样板（复制为</span><span class="w"> </span><span class="no">.env.local</span><span class="err">）</span>
 </code></pre></div>
 
-<h2 id="doc-概览-_7">运行（日常）<a class="anchor" href="#doc-概览-_7" title="Permanent link">🔗</a></h2>
+<h2 id="doc-概览-_8">运行（日常）<a class="anchor" href="#doc-概览-_8" title="Permanent link">🔗</a></h2>
 <div class="codehilite"><pre><span></span><code>./scripts/bridge-start.sh<span class="w">           </span><span class="c1"># 守护进程：index 60s / tail 实时 / inject 轮询</span>
 ./scripts/bridge-status.sh
 ./scripts/bridge-stop.sh
@@ -436,27 +448,27 @@ python<span class="w"> </span>-m<span class="w"> </span>bridge<span class="w"> <
 <li>改前端/后端 → <code>cd app &amp;&amp; CLIENT_BASE_PATH=/app/&lt;app_id&gt; npm run build:client</code> → <code>git push origin sprint/default</code> → <code>lark-cli apps +release-create --profile &lt;p&gt; --as user --app-id &lt;id&gt; --branch sprint/default</code> → 轮询 <code>+release-get</code> 至 finished。</li>
 <li>DB 变更：dev 用 <code>lark-cli apps +db-execute --env dev</code> DDL → <code>npm run gen:db-schema</code> → release 自动迁移到 online（online 禁 DDL）。</li>
 </ul>
-<h2 id="doc-概览-_8">安全<a class="anchor" href="#doc-概览-_8" title="Permanent link">🔗</a></h2>
+<h2 id="doc-概览-_9">安全<a class="anchor" href="#doc-概览-_9" title="Permanent link">🔗</a></h2>
 <ul>
 <li>Bridge 写 DB 走 <code>lark-cli</code>（出站，无监听端口），不暴露 DB 凭证到服务器进程环境以外。</li>
-<li>指令注入带高危标志（<code>--allow-all-tools</code> / <code>--dangerously-skip-permissions</code> 等），受 <code>COPILOT_BRIDGE_ALLOW_OPEN_IDS</code> 白名单闸门——仅指定飞书用户能发指令。</li>
+<li>指令注入带高危标志（<code>--dangerously-bypass-approvals-and-sandbox</code> / <code>--dangerously-skip-permissions</code> 等），受 <code>COPILOT_BRIDGE_ALLOW_OPEN_IDS</code> 白名单闸门——仅指定飞书用户能发指令。</li>
 <li><code>.env.local</code>、本地 state（sqlite/日志/pid）均已 gitignore，勿提交。</li>
 <li>License：MIT（见 <code>LICENSE</code>）。</li>
 </ul>
-<h2 id="doc-概览-_9">语音输入<a class="anchor" href="#doc-概览-_9" title="Permanent link">🔗</a></h2>
+<h2 id="doc-概览-_10">语音输入<a class="anchor" href="#doc-概览-_10" title="Permanent link">🔗</a></h2>
 <p>会话页 🎤 按住说话有两条路径：</p>
 <ul>
 <li><strong>默认（免费、零配置）</strong>：浏览器 Web Speech API。桌面浏览器实时 interim；飞书 Android WebView 上只在松手时出一坨文字（interim 不实时）。fresh clone 不配任何东西就是这个。</li>
 <li><strong>可选（云端/本地 ASR 中继）</strong>：页面采 PCM → bridge WSS 中继 → DashScope 云端 / 本地 FunASR(GPU) → 流式回文字。飞书 Android 上真·实时出字。需要 bridge + cloudflared 隧道 + API key（DashScope）或本地 GPU（FunASR）。</li>
 </ul>
 <p><strong>默认不依赖任何云服务</strong>；DashScope 是 opt-in，方便没百炼账号的人也能用（拿 Web Speech）。详见 <a href="docs/voice.md">docs/voice.md</a>。</p>
-<h2 id="doc-概览-_10">已知限制<a class="anchor" href="#doc-概览-_10" title="Permanent link">🔗</a></h2>
+<h2 id="doc-概览-_11">已知限制<a class="anchor" href="#doc-概览-_11" title="Permanent link">🔗</a></h2>
 <ul>
 <li>强依赖飞书妙搭平台；禁用飞书的组织不适用。</li>
-<li>Codex CLI 的中间对话回合没有"回合结束"事件，发送锁对其靠"idle 静默"兜底判定（不如 Claude/Copilot 精确）。</li>
+<li>Codex CLI 的中间对话回合没有"回合结束"事件，发送锁对其靠"idle 静默"兜底判定（不如 Claude 精确）。</li>
 <li>注入离线会话用 headless resume，是追加一轮而非真正"接管"终端；live 会话才支持真正的双向实时键入。</li>
 </ul>
-<h2 id="doc-概览-_11">开发文档<a class="anchor" href="#doc-概览-_11" title="Permanent link">🔗</a></h2>
+<h2 id="doc-概览-_12">开发文档<a class="anchor" href="#doc-概览-_12" title="Permanent link">🔗</a></h2>
 <blockquote>
 <p>🌐 <strong>可视化版</strong>：所有文档也有一个带侧边栏导航、代码高亮、明暗主题的单页 HTML 版本，直接用浏览器打开 <a href="docs_html/index.html"><code>docs_html/index.html</code></a> 即可（无需联网，自包含）。源 markdown 仍在原位，改完跑 <code>python3 docs_html/build.py</code> 重新生成。</p>
 </blockquote>
@@ -508,7 +520,7 @@ python<span class="w"> </span>-m<span class="w"> </span>bridge<span class="w"> <
 </tr>
 <tr>
 <td>agent CLI</td>
-<td><code>copilot</code> / <code>claude</code> / <code>codex</code> 任选其一或全部（各自已登录）</td>
+<td><code>codex</code> / <code>claude</code> 任选其一或全部（各自已登录）</td>
 </tr>
 <tr>
 <td>飞书账号</td>
@@ -559,8 +571,7 @@ lark-cli<span class="w"> </span>auth<span class="w"> </span>status<span class="w
 <p>lark-cli 1.0.59 有个 profile bug：<code>apps +git-credential-init</code> 内部子调用不透传 <code>--profile</code>，会导致 git push 报 <code>current login does not match initialized credential</code>。本文档 A6 会用带 <code>--profile</code> 的 credential helper 绕开。建议升级到 1.0.61+。</p>
 </blockquote>
 <h3 id="doc-安装指南人工-a4-agent-cli">A4. 装 agent CLI（按需）<a class="anchor" href="#doc-安装指南人工-a4-agent-cli" title="Permanent link">🔗</a></h3>
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@github/copilot<span class="w">           </span><span class="c1"># GitHub Copilot CLI</span>
-sudo<span class="w"> </span>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@anthropic-ai/claude-code<span class="w"> </span><span class="c1"># Claude Code</span>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@anthropic-ai/claude-code<span class="w"> </span><span class="c1"># Claude Code</span>
 sudo<span class="w"> </span>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@openai/codex<span class="w">             </span><span class="c1"># OpenAI Codex</span>
 </code></pre></div>
 
@@ -729,7 +740,7 @@ python<span class="w"> </span>-m<span class="w"> </span>bridge<span class="w"> <
 <div class="doc-anchor-target"></div>
 <h1 id="doc-安装交给-agent-ai-agent">给 AI Agent 的安装任务说明<a class="anchor" href="#doc-安装交给-agent-ai-agent" title="Permanent link">🔗</a></h1>
 <blockquote>
-<p>这是一份<strong>写给 AI agent</strong>（Claude Code / Copilot / Codex 等）看的安装 runbook。终端用户把它丢给你，你在他的内网服务器上把 AgentCLI Bridge 装起来。</p>
+<p>这是一份<strong>写给 AI agent</strong>（Codex / Claude Code 等）看的安装 runbook。终端用户把它丢给你，你在他的内网服务器上把 AgentCLI Bridge 装起来。</p>
 <p>你（agent）的目标：在一台内网 Linux 服务器上完成 AgentCLI Bridge 的端到端安装，让它跑起来并验证。过程中<strong>只有一处必须由人类介入</strong>：用飞书 App 扫码授权 lark-cli。其余全部由你完成。</p>
 </blockquote>
 <h2 id="doc-安装交给-agent-_1">你需要知道的项目事实<a class="anchor" href="#doc-安装交给-agent-_1" title="Permanent link">🔗</a></h2>
@@ -743,7 +754,7 @@ python<span class="w"> </span>-m<span class="w"> </span>bridge<span class="w"> <
 <li><code>db-execute</code> 的 SELECT 也要 <code>--yes</code>（high-risk）。</li>
 <li>db-execute 返回结构：SELECT 的行在 <code>data.results[*].data</code>（一个 JSON 字符串），不是 <code>data.rows</code>。</li>
 <li><strong>Python 无第三方依赖</strong>：不要装 pip 包；<code>bridge/</code> 全是标准库。</li>
-<li><strong>Codex/Claude/Copilot 的 headless 注入</strong>需要各自的高危标志（<code>--dangerously-bypass-approvals-and-sandbox</code> / <code>IS_SANDBOX=1 --dangerously-skip-permissions</code> / <code>--allow-all-tools</code>），这些由 Bridge 代码自己加，<strong>你不需要</strong>在安装时处理。</li>
+<li><strong>Codex/Claude 的 headless 注入</strong>需要各自的高危标志（<code>--dangerously-bypass-approvals-and-sandbox</code> / <code>IS_SANDBOX=1 --dangerously-skip-permissions</code>），这些由 Bridge 代码自己加，<strong>你不需要</strong>在安装时处理。</li>
 </ul>
 <h2 id="doc-安装交给-agent-_2">执行策略<a class="anchor" href="#doc-安装交给-agent-_2" title="Permanent link">🔗</a></h2>
 <p><strong>首选</strong>：直接跑 <code>./install.sh</code>。它已实现下述全部步骤、是幂等的、带阶段跳过。你的主要工作是：</p>
@@ -760,7 +771,6 @@ python<span class="w"> </span>-m<span class="w"> </span>bridge<span class="w"> <
 <ul>
 <li>OS：读 <code>/etc/os-release</code> 的 <code>ID</code>。Ubuntu/Debian 用 apt；RHEL/Alibaba/Anolis/CentOS 用 yum。</li>
 <li>你需要有 sudo 权限（装系统包、npm 全局包、systemd unit）。</li>
-<li>不要 <code>echo</code>/打印任何 <code>~/.copilot/config.json</code> 内容——里面有 GitHub token。</li>
 </ul>
 <h3 id="doc-安装交给-agent-1">1. 系统依赖<a class="anchor" href="#doc-安装交给-agent-1" title="Permanent link">🔗</a></h3>
 <div class="codehilite"><pre><span></span><code><span class="c1"># apt 系</span>
@@ -796,7 +806,7 @@ lark-cli<span class="w"> </span>auth<span class="w"> </span>status<span class="w
 
 <p><strong>这是唯一必须人类介入的步骤。</strong> 不要尝试跳过或自动化扫码。</p>
 <h3 id="doc-安装交给-agent-4-agent-cli">4. agent CLI 检测（只检测，不强制装）<a class="anchor" href="#doc-安装交给-agent-4-agent-cli" title="Permanent link">🔗</a></h3>
-<div class="codehilite"><pre><span></span><code><span class="k">for</span><span class="w"> </span>a<span class="w"> </span><span class="k">in</span><span class="w"> </span>copilot<span class="w"> </span>claude<span class="w"> </span>codex<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span><span class="nv">$a</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$a</span><span class="s2"> ok&quot;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$a</span><span class="s2"> missing&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+<div class="codehilite"><pre><span></span><code><span class="k">for</span><span class="w"> </span>a<span class="w"> </span><span class="k">in</span><span class="w"> </span>codex<span class="w"> </span>claude<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span><span class="nv">$a</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$a</span><span class="s2"> ok&quot;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$a</span><span class="s2"> missing&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
 </code></pre></div>
 
 <p>缺失的就报给人类，让他自己装+登录（每个 CLI 各有登录流程，你不要替他登）。</p>
@@ -916,7 +926,7 @@ python<span class="w"> </span>-m<span class="w"> </span>bridge<span class="w"> <
 <hr />
 <h2 id="doc-安装交给-agent-_3">硬性约束（不要违反）<a class="anchor" href="#doc-安装交给-agent-_3" title="Permanent link">🔗</a></h2>
 <ul>
-<li>不要打印或泄露 <code>~/.copilot/config.json</code>、<code>.env.local</code>、git 凭证内容。</li>
+<li>不要打印或泄露 <code>.env.local</code>、git 凭证内容。</li>
 <li>不要替人类做飞书扫码登录（步骤 3）——把 URL 给他，等他扫。</li>
 <li>不要替人类做 agent CLI 的账号登录（步骤 4）。</li>
 <li><code>db-execute</code> 一律带 <code>--profile hermes --as user --yes</code>。</li>

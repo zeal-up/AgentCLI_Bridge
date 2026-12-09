@@ -72,7 +72,7 @@ const Placeholder: React.FC = () => (
   <div className="flex h-full items-center justify-center p-6 text-center text-sm text-muted-foreground">
     <div>
       <p className="mb-1">Tap <span className="font-medium">☰ Sessions</span> to pick an agent session.</p>
-      <p className="text-xs">Copilot · Claude · Codex — online sessions listed first.</p>
+      <p className="text-xs">Codex · Claude — online sessions listed first.</p>
       <p className="mt-3 text-xs">
         <Link to="/voice-probe" className="text-primary underline">🎤 Voice-input capability probe</Link>
       </p>

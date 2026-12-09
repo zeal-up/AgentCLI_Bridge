@@ -6,7 +6,7 @@
 -- Sessions index (one row per local agent session, any agent).
 CREATE TABLE IF NOT EXISTS sessions (
   id           TEXT PRIMARY KEY,
-  agent        TEXT NOT NULL DEFAULT 'copilot',
+  agent        TEXT NOT NULL,
   cwd          TEXT,
   summary      TEXT,
   display_name TEXT,
@@ -20,6 +20,8 @@ CREATE TABLE IF NOT EXISTS sessions (
   hidden       BOOLEAN NOT NULL DEFAULT FALSE,
   indexed_at   TEXT
 );
+-- Backfill the classification from local session metadata on the next index.
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS is_internal BOOLEAN NOT NULL DEFAULT FALSE;
 CREATE INDEX IF NOT EXISTS idx_sessions_updated ON sessions (updated_at);
 CREATE INDEX IF NOT EXISTS idx_sessions_agent   ON sessions (agent);
 
@@ -38,7 +40,7 @@ CREATE INDEX IF NOT EXISTS idx_events_session_ts ON events (session_id, ts);
 CREATE TABLE IF NOT EXISTS commands (
   id             BIGINT PRIMARY KEY,
   session_id     TEXT NOT NULL,
-  agent          TEXT NOT NULL DEFAULT 'copilot',
+  agent          TEXT NOT NULL,
   content        TEXT NOT NULL,
   sender_open_id TEXT,
   created_at     TEXT,
@@ -49,14 +51,19 @@ CREATE TABLE IF NOT EXISTS commands (
 CREATE INDEX IF NOT EXISTS idx_commands_pending ON commands (consumed) WHERE consumed = FALSE;
 
 -- Rename queue (frontend renames a session; bridge writes the name back to the
--- agent's native storage, e.g. Claude custom-title / Copilot session-store).
+-- agent's native storage, e.g. Claude custom-title / Codex thread name).
 CREATE TABLE IF NOT EXISTS renames (
   id          BIGINT PRIMARY KEY,
   session_id  TEXT NOT NULL,
-  agent       TEXT NOT NULL DEFAULT 'copilot',
+  agent       TEXT NOT NULL,
   name        TEXT NOT NULL,
   consumed    BOOLEAN NOT NULL DEFAULT FALSE,
   created_at  TEXT,
   consumed_at TEXT,
   result      TEXT
 );
+
+-- Existing installations also require an explicit agent on new writes.
+ALTER TABLE sessions ALTER COLUMN agent DROP DEFAULT;
+ALTER TABLE commands ALTER COLUMN agent DROP DEFAULT;
+ALTER TABLE renames ALTER COLUMN agent DROP DEFAULT;

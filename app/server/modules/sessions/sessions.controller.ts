@@ -5,7 +5,7 @@ import { SessionsService } from './sessions.service';
 export class SessionsController {
   constructor(private readonly sessionsService: SessionsService) {}
 
-  /** GET /api/sessions?agent=copilot|claude&includeHidden=1 -> agent session index. */
+  /** GET /api/sessions?agent=codex|claude&includeHidden=1 -> agent session index. */
   @Get()
   async list(@Query('agent') agent?: string, @Query('includeHidden') includeHidden?: string) {
     return this.sessionsService.list(agent, includeHidden === '1' || includeHidden === 'true');

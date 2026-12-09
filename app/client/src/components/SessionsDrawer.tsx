@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AGENT_LABELS, BODY_LEVEL_CLASS, archiveSession, formatBody, listSessions, sessionTitle, type SessionRow } from '../api/bridge';
+import { AGENTS, type AgentKey as Agent } from '../../../shared/agents';
 import { cn } from '../lib/utils';
 
 interface Props {
@@ -8,16 +9,11 @@ interface Props {
   onClose: () => void;
 }
 
-type Agent = 'copilot' | 'claude' | 'codex';
-const AGENTS: Agent[] = ['copilot', 'claude', 'codex'];
-
 const DOT: Record<Agent, string> = {
-  copilot: 'bg-sky-500',
   claude: 'bg-orange-500',
   codex: 'bg-emerald-500',
 };
 const BADGE: Record<Agent, string> = {
-  copilot: 'bg-sky-500/15 text-sky-700 dark:text-sky-400',
   claude: 'bg-orange-500/15 text-orange-700 dark:text-orange-400',
   codex: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400',
 };
@@ -26,9 +22,7 @@ const SessionsDrawer: React.FC<Props> = ({ selected, onSelect, onClose }) => {
   const [allRows, setAllRows] = useState<SessionRow[]>([]);
   const [err, setErr] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  // No "All" tab — the list is always scoped to one agent. Default to the
-  // agent the user is most likely actively using (claude here).
-  const [filter, setFilter] = useState<Agent>('claude');
+  const [filter, setFilter] = useState<Agent>('codex');
   const [showArchived, setShowArchived] = useState(false);
 
   // Always fetch the full set (all agents) so per-agent counts stay accurate
@@ -48,17 +42,16 @@ const SessionsDrawer: React.FC<Props> = ({ selected, onSelect, onClose }) => {
   }, [showArchived]);
 
   const counts = useMemo(() => {
-    const c: Record<Agent, number> = { copilot: 0, claude: 0, codex: 0 };
+    const c: Record<Agent, number> = { codex: 0, claude: 0 };
     for (const r of allRows) {
-      const a = (r.agent || 'copilot') as Agent;
-      if (a in c) c[a]++;
+      if (r.agent === 'codex' || r.agent === 'claude') c[r.agent]++;
     }
     return c;
   }, [allRows]);
 
   const rows = useMemo(() => {
     return allRows
-      .filter((r) => (r.agent || 'copilot') === filter)
+      .filter((r) => r.agent === filter)
       .sort((a, b) => {
         // Online first, then most-recently-updated.
         const ao = a.online ? 1 : 0;
@@ -125,7 +118,7 @@ const SessionsDrawer: React.FC<Props> = ({ selected, onSelect, onClose }) => {
             const label = sessionTitle(r, r.id);
             const ts = r.updatedAt ?? r.updated_at ?? '';
             const body = formatBody(r);
-            const agent = (r.agent || 'copilot') as Agent;
+            const agent = filter;
             const isHidden = !!r.hidden;
             return (
               <li key={`${agent}:${r.id}`}>

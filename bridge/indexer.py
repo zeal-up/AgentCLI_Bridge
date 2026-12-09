@@ -11,7 +11,7 @@ from .redact import redact_text
 log = logging.getLogger(__name__)
 
 COLS = ("(id, agent, cwd, summary, updated_at, online, pid, indexed_at, "
-        "ctx_used, ctx_limit, req_bytes, req_limit)")
+        "ctx_used, ctx_limit, req_bytes, req_limit, is_internal)")
 CHUNK = 50  # rows per upsert statement
 
 
@@ -22,26 +22,24 @@ def index() -> int:
     different value, allowing CLI-side renames to show up after a page rename."""
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     total = 0
-    ids_by_agent: dict[str, list[str]] = {}
 
     for adapter in AGENTS:
         key = adapter.key
         sessions = adapter.list_sessions()
-        ids_by_agent[key] = [s["id"] for s in sessions]
 
         values: list[str] = []
         for s in sessions:
             sid = s["id"]
             pid = s.get("pid")
             # Context usage (best-effort; None -> NULL).
-            ctx = adapter.get_context(sid)
+            ctx = None if s.get("is_internal") else adapter.get_context(sid)
             ctx_used = str(ctx["used"]) if ctx and ctx.get("used") is not None else "NULL"
             ctx_limit = str(ctx["limit"]) if ctx and ctx.get("limit") is not None else "NULL"
             # Request-body size estimate (claude only; other agents -> NULL).
             req_bytes = str(ctx["body_bytes"]) if ctx and ctx.get("body_bytes") is not None else "NULL"
             req_limit = str(config.CLAUDE_BODY_LIMIT) if req_bytes != "NULL" else "NULL"
             values.append(
-                "({id},{ag},{cwd},{sum},{upd},{onl},{pid},{idx},{cu},{cl},{rb},{rl})".format(
+                "({id},{ag},{cwd},{sum},{upd},{onl},{pid},{idx},{cu},{cl},{rb},{rl},{internal})".format(
                     id=lark_db.sql_str(sid),
                     ag=lark_db.sql_str(key),
                     cwd=lark_db.sql_str(redact_text(s.get("cwd"))),
@@ -54,6 +52,7 @@ def index() -> int:
                     cl=ctx_limit,
                     rb=req_bytes,
                     rl=req_limit,
+                    internal="TRUE" if s.get("is_internal") else "FALSE",
                 )
             )
 
@@ -62,10 +61,12 @@ def index() -> int:
             sql = (
                 f"INSERT INTO sessions {COLS} VALUES {','.join(chunk)} "
                 "ON CONFLICT (id) DO UPDATE SET "
+                "is_internal=EXCLUDED.is_internal, "
                 "agent=EXCLUDED.agent, cwd=EXCLUDED.cwd, summary=EXCLUDED.summary, "
                 "updated_at=EXCLUDED.updated_at, online=EXCLUDED.online, "
                 "pid=EXCLUDED.pid, indexed_at=EXCLUDED.indexed_at, "
-                "ctx_used=EXCLUDED.ctx_used, ctx_limit=EXCLUDED.ctx_limit, "
+                "ctx_used=CASE WHEN EXCLUDED.is_internal THEN sessions.ctx_used ELSE EXCLUDED.ctx_used END, "
+                "ctx_limit=CASE WHEN EXCLUDED.is_internal THEN sessions.ctx_limit ELSE EXCLUDED.ctx_limit END, "
                 "req_bytes=EXCLUDED.req_bytes, req_limit=EXCLUDED.req_limit, "
                 "display_name=CASE "
                 "WHEN sessions.display_name IS NOT NULL "
@@ -102,19 +103,14 @@ def index() -> int:
         log.info("agent %s: %d sessions (%d online)", key, len(sessions),
                  sum(1 for s in sessions if s.get("online")))
 
-    # Per-agent cleanup: remove rows of this agent no longer present locally.
-    # (Scoped by agent so Copilot's cleanup never deletes Claude rows, etc.)
-    for key, ids in ids_by_agent.items():
-        if ids:
-            in_list = ",".join(lark_db.sql_str(i) for i in ids)
-            deleted = lark_db.execute(
-                f"DELETE FROM sessions WHERE agent = {lark_db.sql_str(key)} "
-                f"AND id NOT IN ({in_list})"
-            )
-        else:
-            deleted = lark_db.execute(
-                f"DELETE FROM sessions WHERE agent = {lark_db.sql_str(key)}"
-            )
+    # All current rows have this scan timestamp. Avoid passing thousands of IDs
+    # in one lark-cli argument, which can exceed the OS argument size limit.
+    for adapter in AGENTS:
+        key = adapter.key
+        deleted = lark_db.execute(
+            f"DELETE FROM sessions WHERE agent = {lark_db.sql_str(key)} "
+            f"AND (indexed_at IS NULL OR indexed_at < {lark_db.sql_str(now)})"
+        )
         if deleted:
             log.info("agent %s: cleaned up %d stale session rows", key, deleted)
 

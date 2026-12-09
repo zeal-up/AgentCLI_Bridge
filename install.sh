@@ -85,7 +85,7 @@ printf "\n${C_B}╔════════════════════�
 printf "${C_B}║          AgentCLI Bridge — 安装向导                          ║${C_0}\n"
 printf "${C_B}╚════════════════════════════════════════════════════════════╝${C_0}\n\n"
 cat <<'INTRO'
-把内网服务器上的 agent CLI 会话（Copilot / Claude Code / Codex）镜像到飞书，
+把内网服务器上的 agent CLI 会话（Codex / Claude Code）镜像到飞书，
 手机打开飞书即可查看进度、发指令。服务器无需公网 IP / 端口穿透。
 
 本向导分 7 步，每步会说明要做什么、需要你输入什么。带 [默认] 的直接回车即可。
@@ -93,7 +93,7 @@ cat <<'INTRO'
 
   1. 系统依赖        (tmux/sqlite3/python3/node22，自动装)
   2. lark-cli 登录   (扫码授权 — 需人工)
-  3. 检测 agent CLI  (copilot/claude/codex，按需)
+  3. 检测 agent CLI  (codex/claude，按需)
   4. 创建妙搭应用    (或复用已有的)
   5. 推送代码+建表+发布
   6. 配置 .env.local
@@ -190,10 +190,10 @@ else
 fi
 
 # ============================================================================
-stage "3/7" "检测 agent CLI" "检查 copilot / claude / codex 是否已安装。装了哪个就管哪个。" || true
+stage "3/7" "检测 agent CLI" "检查 codex / claude 是否已安装。装了哪个就管哪个。" || true
 
 found=(); missing=()
-for a in copilot claude codex; do
+for a in codex claude; do
   if have "$a"; then found+=("$a"); ok "$a: $("$a" --version 2>&1 | head -1)"; else missing+=("$a"); fi
 done
 if [[ ${#missing[@]} -gt 0 ]]; then
@@ -201,7 +201,6 @@ if [[ ${#missing[@]} -gt 0 ]]; then
   if confirm "要现在装缺失的 agent CLI 吗？（npm 全局，需 sudo；各 CLI 登录仍需你自己做）" n; then
     for a in "${missing[@]}"; do
       case "$a" in
-        copilot) sudo npm install -g @github/copilot 2>/dev/null && ok "copilot 已装" || warn "copilot 装失败";;
         claude)  sudo npm install -g @anthropic-ai/claude-code 2>/dev/null && ok "claude 已装" || warn "claude 装失败";;
         codex)   sudo npm install -g @openai/codex 2>/dev/null && ok "codex 已装" || warn "codex 装失败";;
       esac

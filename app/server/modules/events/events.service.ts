@@ -3,8 +3,9 @@ import {
   DRIZZLE_DATABASE,
   type PostgresJsDatabase,
 } from '@lark-apaas/fullstack-nestjs-core';
-import { events } from '@server/database/schema';
-import { and, asc, desc, eq, gt, lt } from 'drizzle-orm';
+import { AGENTS } from '@shared/agents';
+import { events, sessions } from '@server/database/schema';
+import { and, asc, desc, eq, gt, inArray, lt } from 'drizzle-orm';
 
 @Injectable()
 export class EventsService {
@@ -30,8 +31,9 @@ export class EventsService {
     const limit = Number.isFinite(rawLimit) && rawLimit > 0
       ? Math.min(Math.floor(rawLimit), 1000)
       : 500;
-    const conds = [];
-    conds.push(eq(events.sessionId, sessionId));
+    const managedSession = this.db.select({ id: sessions.id }).from(sessions)
+      .where(and(eq(sessions.id, sessionId), inArray(sessions.agent, [...AGENTS])));
+    const conds = [inArray(events.sessionId, managedSession)];
     if (opts.since) conds.push(gt(events.ts, opts.since));
     if (opts.before) conds.push(lt(events.ts, opts.before));
     try {

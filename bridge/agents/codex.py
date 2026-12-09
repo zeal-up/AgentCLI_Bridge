@@ -18,8 +18,12 @@ import hashlib
 import json
 import logging
 import os
+import re
+import sqlite3
 import subprocess
 import time
+from contextlib import closing
+from pathlib import Path
 from typing import Any
 
 from .base import AgentAdapter, context_limit_for
@@ -43,6 +47,40 @@ CODEX_NEWLINE_KEY = os.environ.get("COPILOT_BRIDGE_CODEX_NEWLINE_KEY", "C-j")
 MAX_CONTENT_LEN = 4000
 TRUNCATE_HEAD = 3800
 ONLINE_RECENT_SEC = 60
+
+
+def _is_internal_session(meta: dict[str, Any]) -> bool:
+    source = meta.get("source")
+    if isinstance(source, dict) and ("subagent" in source or "internal" in source):
+        return True
+    if meta.get("thread_source") in ("subagent", "guardian_review", "memory_consolidation"):
+        return True
+
+    # The mining and BEV reviewers start a fresh ordinary exec in a Python
+    # TemporaryDirectory for each attempt. It has no parent-thread marker.
+    cwd = meta.get("cwd")
+    return (source == "exec" and isinstance(cwd, str)
+            and re.fullmatch(r"/tmp/(?:mining-review|cue-bev)-[a-z0-9_]{8}/?", cwd) is not None)
+
+
+def _indexed_review_sessions(since: int) -> dict[str, tuple[str, str, str, int]] | None:
+    """Use the optional local Codex index to avoid opening every review transcript."""
+    db = Path(CODEX_HOME, "state_5.sqlite").absolute()
+    try:
+        with closing(sqlite3.connect(db.as_uri() + "?mode=ro", uri=True, timeout=1)) as conn:
+            # A sequential pass avoids random reads on the first large network-volume scan.
+            table = "threads" if since else "threads NOT INDEXED"
+            rows = conn.execute(
+                f"SELECT rollout_path, id, cwd, substr(title, 1, 80), updated_at FROM {table} "
+                "WHERE updated_at >= ? AND +source = 'exec' "
+                "AND (cwd GLOB '/tmp/mining-review-*' OR cwd GLOB '/tmp/cue-bev-*')",
+                (since,),
+            )
+            return {path: (sid, cwd, title, updated) for path, sid, cwd, title, updated in rows
+                    if _is_internal_session({"source": "exec", "cwd": cwd})}
+    except sqlite3.Error:
+        # Older installs or a busy index: session_meta remains authoritative.
+        return None
 
 
 def _truncate(text: str) -> str:
@@ -156,6 +194,8 @@ class CodexAdapter(AgentAdapter):
         self._scan_cache: dict[str, dict[str, Any]] = {}
         self._cwd_newest: dict[str, str] = {}  # realpath(cwd) -> newest sid
         self._scan_ts: float = 0.0
+        self._review_index: dict[str, tuple[str, str, str, int]] = {}
+        self._review_index_since = 0
 
     # ---- scan -------------------------------------------------------------
 
@@ -167,8 +207,19 @@ class CodexAdapter(AgentAdapter):
         out: dict[str, dict[str, Any]] = {}
         cwd_newest: dict[str, str] = {}
         session_index = _read_session_index()
+        # Query only changed rows after startup. Old rollout paths remain stable.
+        updates = _indexed_review_sessions(self._review_index_since)
+        if updates is not None:
+            self._review_index.update(updates)
+            self._review_index_since = int(now) - 1
         files = glob.glob(os.path.join(SESSIONS_DIR, "*", "*", "*", "*.jsonl"))
         for fpath in files:
+            review = self._review_index.get(fpath)
+            if review:
+                sid, cwd, title, updated = review
+                out[sid] = {"cwd": cwd, "title": _thread_name(session_index.get(sid)) or title,
+                            "is_internal": True, "path": fpath, "mtime": updated}
+                continue
             try:
                 st = os.stat(fpath)
             except OSError:
@@ -221,7 +272,7 @@ class CodexAdapter(AgentAdapter):
 
         self._scan_cache = out
         self._cwd_newest = cwd_newest
-        self._scan_ts = now
+        self._scan_ts = time.time()
         return out
 
     def _parse_meta(self, fpath: str, meta_payload: dict[str, Any]) -> dict[str, Any]:
@@ -258,9 +309,35 @@ class CodexAdapter(AgentAdapter):
         except OSError as exc:
             log.warning("failed to read %s: %s", fpath, exc)
         title = (first_user or "")[:80] or None
-        return {"cwd": cwd, "title": title}
+        return {"cwd": cwd, "title": title, "is_internal": _is_internal_session(meta_payload)}
 
     # ---- indexing ---------------------------------------------------------
+
+    def initial_sessions(self) -> list[dict[str, Any]]:
+        """Make interactive sessions available while the full filesystem scan runs."""
+        db = Path(CODEX_HOME, "state_5.sqlite").absolute()
+        root = Path(SESSIONS_DIR).resolve()
+        titles = _read_session_index()
+        try:
+            with closing(sqlite3.connect(db.as_uri() + "?mode=ro", uri=True, timeout=1)) as conn:
+                rows = conn.execute(
+                    "SELECT id, rollout_path, cwd, substr(title, 1, 80), updated_at FROM threads "
+                    "WHERE archived=0 AND source IN ('cli','vscode') "
+                    "AND coalesce(thread_source,'') NOT IN ('subagent','guardian_review','memory_consolidation') "
+                    "ORDER BY updated_at DESC LIMIT 40"
+                ).fetchall()
+        except sqlite3.Error:
+            return []
+        result = []
+        for sid, path, cwd, title, updated in rows:
+            if not path:
+                continue
+            transcript = Path(path).resolve()
+            if transcript.is_relative_to(root) and transcript.is_file():
+                result.append({"id": sid, "cwd": cwd, "summary": _thread_name(titles.get(sid)) or title,
+                               "events_path": str(transcript), "updated_at": _mtime_iso(updated),
+                               "online": time.time() - updated < ONLINE_RECENT_SEC})
+        return result
 
     def list_sessions(self) -> list[dict[str, Any]]:
         scan = self._scan()
@@ -268,11 +345,13 @@ class CodexAdapter(AgentAdapter):
         out: list[dict[str, Any]] = []
         for sid, m in scan.items():
             mtime = m.get("mtime", 0)
-            online = self._is_live(sid, m)
+            online = not m["is_internal"] and self._is_live(sid, m)
             out.append({
                 "id": sid,
                 "cwd": m.get("cwd"),
                 "summary": m.get("title"),
+                "events_path": m["path"],
+                "is_internal": m["is_internal"],
                 "updated_at": _mtime_iso(mtime),
                 "online": online or (now - mtime) < ONLINE_RECENT_SEC,
                 "pid": None,
@@ -446,7 +525,8 @@ class CodexAdapter(AgentAdapter):
         """used = latest token_count.info.last_token_usage.input_tokens (the
         full input context for the last turn; cached_input_tokens is a subset,
         NOT additive). limit = info.model_context_window (same event)."""
-        path = self.events_path(session_id)
+        meta = self._scan_cache.get(session_id) or self._scan().get(session_id) or {}
+        path = meta.get("path")
         if not path or not os.path.exists(path):
             return None
         info = None

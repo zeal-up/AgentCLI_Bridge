@@ -22,10 +22,9 @@ export interface SessionRow {
   hidden?: boolean;
 }
 
-export type AgentKey = 'copilot' | 'claude' | 'codex';
+export type { AgentKey } from '../../../shared/agents';
 
 export const AGENT_LABELS: Record<string, string> = {
-  copilot: 'Copilot',
   claude: 'Claude',
   codex: 'Codex',
 };

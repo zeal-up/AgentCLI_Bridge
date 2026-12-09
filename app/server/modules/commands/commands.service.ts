@@ -7,7 +7,7 @@ import { commands, sessions } from '@server/database/schema';
 import { nextQueueId } from '@server/common/utils/queue-id';
 import { eq } from 'drizzle-orm';
 
-const AGENTS = new Set(['copilot', 'claude', 'codex']);
+import { AGENTS } from '@shared/agents';
 const MAX_COMMAND_CHARS = 8000;
 
 @Injectable()
@@ -40,12 +40,10 @@ export class CommandsService {
     try {
       const existing = await this.db.select().from(sessions).where(eq(sessions.id, sessionId)).limit(1);
       const session = existing[0];
-      if (!session) throw new NotFoundException('session not found');
+      if (!session || !AGENTS.some(key => key === session.agent)) throw new NotFoundException('session not found');
 
       const requestedAgent = input.agent?.trim();
-      const agent = requestedAgent && AGENTS.has(requestedAgent)
-        ? requestedAgent
-        : session.agent || 'copilot';
+      const agent = session.agent;
       if (requestedAgent && requestedAgent !== agent) {
         throw new BadRequestException('agent does not match the target session');
       }

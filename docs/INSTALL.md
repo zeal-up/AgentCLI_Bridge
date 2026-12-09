@@ -17,7 +17,7 @@
 | Node.js | ≥ 22（装 lark-cli + 构建妙搭应用） |
 | 系统工具 | `tmux`、`sqlite3`、`git`、`curl` |
 | lark-cli | npm 全局安装，需用一个 profile 授权 `spark:app:read/write` 等 |
-| agent CLI | `copilot` / `claude` / `codex` 任选其一或全部（各自已登录） |
+| agent CLI | `codex` / `claude` 任选其一或全部（各自已登录） |
 | 飞书账号 | 能创建妙搭 full_stack 应用（个人/企业账号均可） |
 
 ---
@@ -78,7 +78,6 @@ lark-cli auth status --profile hermes
 ### A4. 装 agent CLI（按需）
 
 ```bash
-sudo npm install -g @github/copilot           # GitHub Copilot CLI
 sudo npm install -g @anthropic-ai/claude-code # Claude Code
 sudo npm install -g @openai/codex             # OpenAI Codex
 ```

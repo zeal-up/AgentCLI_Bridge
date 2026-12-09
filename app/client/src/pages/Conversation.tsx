@@ -578,7 +578,7 @@ const Conversation: React.FC = () => {
   if (!sessionId) return <div className="p-4 text-sm">No session.</div>;
 
   const title = sessionTitle(session, sessionId);
-  const agent = session?.agent || 'copilot';
+  const agent = session?.agent || '';
   const ctxLabel = formatContext(session);
   const bodySize = formatBody(session);
 
@@ -685,9 +685,7 @@ const Conversation: React.FC = () => {
           )}
           {!loading && events.length === 0 && !err && (
             <div className="text-sm text-muted-foreground">
-              No events on disk for this session. If it is online, send a
-              command below — the bridge will run it via{' '}
-              <code>copilot --resume</code> and the answer will appear here.
+              No events yet. Send a command below to continue the session.
             </div>
           )}
           {hasMore && (
